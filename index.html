@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesin Kata — Generator Konten AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <header>
+    <div class="eyebrow">Mesin Kata</div>
+    <h1 id="mainTitle">Pilih. Ketik. Tarik.</h1>
+    <p id="mainSubtitle">Mesin generator kata buat caption, deskripsi produk, sampai nama brand — tinggal tarik levernya.</p>
+    <div class="session-bar hidden" id="sessionBar">
+      <span>Masuk sebagai <strong id="usernameLabel"></strong></span>
+      <a href="#" class="logout-link" id="logoutLink">Keluar</a>
+    </div>
+  </header>
+
+  <!-- ====== VIEW: AUTH (login / daftar) ====== -->
+  <div id="authView">
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin">Masuk</button>
+      <button type="button" class="auth-tab" id="tabRegister">Daftar</button>
+    </div>
+
+    <!-- Form Login -->
+    <form class="machine" id="loginForm" autocomplete="on">
+      <div class="machine-label">01 — Username</div>
+      <div class="slot">
+        <input type="text" id="loginUsername" name="username" placeholder="username" autocomplete="username" required />
+      </div>
+
+      <div class="machine-label">02 — Password</div>
+      <div class="slot slot-pw">
+        <input type="password" id="loginPassword" name="password" placeholder="••••••••" autocomplete="current-password" required />
+        <button type="button" class="pw-toggle" data-target="loginPassword">lihat</button>
+      </div>
+
+      <div class="lever-row">
+        <button type="submit" class="lever" id="loginBtn">Buka →</button>
+      </div>
+      <div class="error" id="loginError"></div>
+    </form>
+
+    <!-- Form Daftar -->
+    <form class="machine hidden" id="registerForm" autocomplete="on">
+      <div class="machine-label">01 — Username</div>
+      <div class="slot">
+        <input type="text" id="registerUsername" name="username" placeholder="3-32 karakter, tanpa spasi" autocomplete="username" required />
+      </div>
+
+      <div class="machine-label">02 — Password</div>
+      <div class="slot slot-pw">
+        <input type="password" id="registerPassword" name="password" placeholder="minimal 8 karakter" autocomplete="new-password" required />
+        <button type="button" class="pw-toggle" data-target="registerPassword">lihat</button>
+      </div>
+
+      <div class="machine-label">03 — Ulangi password</div>
+      <div class="slot slot-pw">
+        <input type="password" id="registerConfirm" name="confirm" placeholder="ketik ulang password" autocomplete="new-password" required />
+        <button type="button" class="pw-toggle" data-target="registerConfirm">lihat</button>
+      </div>
+
+      <div class="lever-row">
+        <button type="submit" class="lever" id="registerBtn">Daftar →</button>
+      </div>
+      <div class="error" id="registerError"></div>
+    </form>
+
+  </div>
+
+  <!-- ====== VIEW: MESIN GENERATOR ====== -->
+  <div id="machineView" class="hidden">
+
+    <div class="machine">
+      <div class="machine-label">01 — Pilih jenis konten</div>
+      <div class="cat-grid" id="catGrid"></div>
+
+      <div class="machine-label">02 — Masukkan topik</div>
+      <div class="slot">
+        <input type="text" id="topicInput" placeholder="cth: kopi susu gula aren, kelas yoga sore, sepatu lari" />
+      </div>
+
+      <div class="lever-row">
+        <button class="lever" id="genBtn">Tarik untuk generate ↴</button>
+      </div>
+      <div class="error" id="genError"></div>
+    </div>
+
+    <div id="receipts"></div>
+    <div class="empty-hint" id="emptyHint">Struk hasil generate bakal muncul di sini ↑</div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
